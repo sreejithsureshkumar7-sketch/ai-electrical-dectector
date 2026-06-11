@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Electrical Source Detector</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+</head>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="badge">Mobile Camera + AI Safety Project</p>
+        <h1>AI Electrical Source Detector</h1>
+        <p class="subtitle">Scan your surroundings and get smart warning for possible electrical sources.</p>
+      </div>
+      <button id="startBtn">Start Scan</button>
+    </section>
+
+    <section class="grid">
+      <div class="camera-card">
+        <div class="camera-top">
+          <span id="statusDot" class="dot"></span>
+          <span id="statusText">Camera not started</span>
+        </div>
+        <div class="video-wrap">
+          <video id="video" autoplay muted playsinline></video>
+          <canvas id="canvas"></canvas>
+        </div>
+      </div>
+
+      <aside class="dashboard">
+        <div class="panel warning" id="warningPanel">
+          <h2 id="warningTitle">No Scan Active</h2>
+          <p id="warningText">Press Start Scan to detect electrical-related objects.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Risk Meter</h3>
+          <div class="meter">
+            <div id="riskFill"></div>
+          </div>
+          <p id="riskLabel">Risk: 0%</p>
+        </div>
+
+        <div class="panel stats">
+          <div>
+            <span id="objectCount">0</span>
+            <p>Objects</p>
+          </div>
+          <div>
+            <span id="confidenceScore">0%</span>
+            <p>Confidence</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Detection History</h3>
+          <ul id="historyList">
+            <li>No detections yet</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
