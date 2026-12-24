@@ -54,8 +54,8 @@ function drawPredictions(predictions) {
     const [x, y, width, height] = prediction.bbox;
     const isElectrical = electricalKeywords.includes(prediction.class);
 
-    ctx.strokeStyle = isElectrical ? '#ef4444' : '#38bdf8';
-    ctx.fillStyle = isElectrical ? '#ef4444' : '#38bdf8';
+    ctx.strokeStyle = isElectrical ? '#ef4444' : '#b45309';
+    ctx.fillStyle = isElectrical ? '#ef4444' : '#b45309';
     ctx.strokeRect(x, y, width, height);
 
     const label = `${prediction.class} ${Math.round(prediction.score * 100)}%`;
@@ -77,12 +77,12 @@ function updateDashboard(predictions) {
   if (data.items.length > 0) {
     const names = data.items.map(item => item.class).join(', ');
     warningPanel.classList.add('danger');
-    warningTitle.textContent = '⚠️ Possible Electrical Source Detected';
+    warningTitle.textContent = 'Possible Electrical Source Detected';
     warningText.textContent = `Detected: ${names}. Keep safe distance and check carefully.`;
     addHistory(names, data.risk);
   } else {
     warningPanel.classList.add('safe');
-    warningTitle.textContent = '✅ No Electrical Object Detected';
+    warningTitle.textContent = 'No Electrical Object Detected';
     warningText.textContent = 'Camera is scanning. No possible electrical source found now.';
   }
 }
